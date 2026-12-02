@@ -1,4 +1,4 @@
-const String baseUrl = 'assets/images/loading_figures/';
+const String baseUrl = 'assets/images/figures/';
 
 class ImagesLoading {
   static const List<String> imagesLoad = [

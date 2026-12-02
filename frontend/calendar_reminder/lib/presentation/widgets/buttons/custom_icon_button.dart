@@ -5,17 +5,26 @@ import 'package:hugeicons/hugeicons.dart';
 class CustomIconButton extends StatelessWidget {
   final double borderRadius;
   final dynamic icon;
+  final VoidCallback onAction;
+  final double? heightButton; 
 
-  const CustomIconButton({super.key, this.borderRadius = 100, this.icon});
+  const CustomIconButton({
+    super.key,
+    this.borderRadius = 100,
+    this.icon,
+    required this.onAction,
+    this.heightButton,
+  });
 
   @override
   Widget build(BuildContext context) {
     final bool isBorderRadius = borderRadius != 50;
     return InkWell(
-      onTap: () {},
+      onTap: onAction,
       child: Container(
+        height: heightButton,
         decoration: BoxDecoration(
-          color: context.themeColor.onPrimary.withValues(alpha: .3),
+          color: context.themeColor.tertiary,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
         padding: EdgeInsetsDirectional.symmetric(
@@ -24,7 +33,7 @@ class CustomIconButton extends StatelessWidget {
         ),
         child: HugeIcon(
           icon: icon ?? HugeIcons.strokeRoundedClean,
-          color: context.themeColor.primary,
+          color: context.themeColor.onPrimary,
         ),
       ),
     );

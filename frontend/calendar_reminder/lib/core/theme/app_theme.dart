@@ -26,6 +26,9 @@ class AppTheme {
   );
 
   static final InputDecorationTheme inputDecoration = InputDecorationTheme(
+ 
+                           
+                     
     border: OutlineInputBorder(
       borderRadius: BorderRadius.circular(25),
       borderSide: BorderSide.none,
@@ -44,7 +47,7 @@ class AppTheme {
 
   static ThemeData themeDark = ThemeData(
     fontFamily: principalFont,
-    
+
     textTheme: textTheme,
     inputDecorationTheme: inputDecoration,
     colorScheme: ColorScheme(
@@ -58,7 +61,7 @@ class AppTheme {
       surface: colorBrigSurface,
       onSurface: colorLigSurface,
 
-      tertiary: Color.fromARGB(255, 162, 175, 221),
+      tertiary: Color(0xFFF4A261),
     ),
   );
 
@@ -75,8 +78,17 @@ class AppTheme {
       error: colorError,
       onError: colorOnError,
       surface: colorLigSurface,
-      onSurface: colorBrigSurface,
-      tertiary: Color(0xFFF6E2E9),
+      onSurface: primaryColor,
+      tertiary: Color(0xFFDCD3F5),
     ),
   );
+
+  static List<Color> appsColors = [
+    Color(0xFF092328),
+    Color(0xFF12544F),
+    Color(0xFF2A835F),
+    Color(0xFF8A244B),
+    Color(0xFF1D546D),
+    Color(0xFF7F8CAA),
+  ];
 }

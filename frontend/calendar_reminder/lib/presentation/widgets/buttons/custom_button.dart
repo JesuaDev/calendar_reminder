@@ -1,30 +1,53 @@
 import 'package:calendar_reminder/core/extensions/extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:hugeicons/hugeicons.dart';
 
 class CustomButton extends StatelessWidget {
   final bool isFilled;
+  final Color color;
   final String hint;
+  final VoidCallback? onTap;
+  final dynamic icon;
 
-  const CustomButton({super.key, this.isFilled = false, required this.hint});
+  const CustomButton({
+    super.key,
+    this.isFilled = false,
+    required this.hint,
+    required this.color,
+    this.onTap,
+    this.icon,
+  });
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
+      onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(vertical: 12, horizontal: 20),
+        padding: EdgeInsets.symmetric(vertical: 10, horizontal: 20),
+
         decoration: BoxDecoration(
-          color: isFilled ? context.themeColor.primary : Colors.transparent,
+          color: isFilled ? color : Colors.transparent,
           border: Border.all(
             width: 1,
-            color: isFilled ? Colors.transparent : context.themeColor.primary,
+            color: isFilled ? Colors.transparent : color,
           ),
           borderRadius: BorderRadius.circular(25),
         ),
-        child: Text(
-          hint,
-          style: context.textTheme.bodyLarge?.copyWith(
-            color: isFilled ? Colors.white : context.themeColor.primary,
-          ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              hint,
+              style: context.textTheme.bodyLarge?.copyWith(
+                color: isFilled ? Colors.white : color,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            icon != null
+                ? HugeIcon(icon: icon, color: Colors.white)
+                : SizedBox.shrink(),
+          ],
         ),
       ),
     );

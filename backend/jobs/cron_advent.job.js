@@ -1,0 +1,51 @@
+
+const cron = require('node-cron');
+const admin = require('firebase-admin');
+const Device = require('../models/user/auth/token_fcm.model');
+const AdventItem = require('../models/calendar/advent/advent_calendar.model');
+
+const TIMEZONE = 'America/Tegucigalpa';
+const LAST_DAY = 24;
+ 
+const unlockTodayItem = (day) =>
+    AdventItem.findOneAndUpdate(
+        { day, unlocked: false },
+        { $set: { unlocked: true } }
+    );
+ 
+const notifyAll = async (item, day) => {
+    const tokens = (await Device.find().select('fcm')).map(d => d.fcm);
+    if (!tokens.length) return;
+
+    await admin.messaging().sendEachForMulticast({
+        tokens,
+        notification: {
+            title: '🎄💙 ¡Un nouveau jour, une nouvelle petite surprise. Je t aime.!',
+            body: item.title ?? `Ya está disponible el día ${day}`,
+        },
+        data: { type: 'advent', day: String(day) },
+    });
+};
+
+const runAdvent = async () => {
+    const now = new Date();
+    const month = now.getMonth() + 1;
+    const day = now.getDate();
+
+    if (month !== 12 || day > LAST_DAY) return;
+
+    const item = await unlockTodayItem(day);
+    if (!item) return;  
+
+    await notifyAll(item, day);
+};
+
+exports.cronAdvent = () => {
+    cron.schedule('0 0 * * *', async () => {
+        try {
+            await runAdvent();
+        } catch (e) {
+            console.log('Error en el cron de adviento', e);
+        }
+    }, { timezone: TIMEZONE });
+};
