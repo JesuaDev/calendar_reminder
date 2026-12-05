@@ -30,6 +30,8 @@ const tagsRouter = require('./routes/calendar/reminder/additionals/tags.router')
 const reminderRouter = require('./routes/calendar/reminder/reminder.router'); 
 const adventCalendarRouter = require('./routes/calendar/advent/advent_calendar.router');
 
+const ping = require('./jobs/ping_pong');
+
 app.use('/', authRouter); 
 app.use('/', userRouter);
 app.use('/', profileRouter);
@@ -40,7 +42,7 @@ app.use('/', tagsRouter);
 app.use('/', reminderRouter);
 app.use('/', adventCalendarRouter);
 
-
+app.use('/', ping);
 
 
 

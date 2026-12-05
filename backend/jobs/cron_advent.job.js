@@ -44,6 +44,7 @@ exports.cronAdvent = () => {
     cron.schedule('0 0 * * *', async () => {
         try {
             await runAdvent();
+            console.log("Todo bien")
         } catch (e) {
             console.log('Error en el cron de adviento', e);
         }
