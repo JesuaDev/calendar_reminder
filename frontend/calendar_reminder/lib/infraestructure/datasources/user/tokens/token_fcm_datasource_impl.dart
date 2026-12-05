@@ -14,7 +14,7 @@ class TokenFcmDatasourceImpl implements TokenFcmDatasource {
     try {
       final response = await dio.put(
         "/user/token-fcm",
-        data: {"idUser": idUser, "tokenFCM": fcm},
+        data: {"idUser": idUser, "fcm": fcm},
       );
 
       return ResponseApi(
@@ -23,6 +23,7 @@ class TokenFcmDatasourceImpl implements TokenFcmDatasource {
         data: [],
       );
     } on DioException catch (e) {
+      debugPrint("Error Dio Exception $e");
       throw ErrorHandling.mapDioException(e);
     } on TypeError catch (_) {
       throw ErrorHandling.typeError();

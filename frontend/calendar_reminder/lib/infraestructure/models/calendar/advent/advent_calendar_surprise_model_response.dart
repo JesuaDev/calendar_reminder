@@ -36,7 +36,9 @@ class AdventCalendarSurpriseModelResponse {
     isUnlock: json["isUnlock"],
     isView: json["isView"],
     isNotified: json["isNotified"],
-    gift: GiftModelResponse.fromJson(json["gift"]),
+    gift: json["gift"] != null
+        ? GiftModelResponse.fromJson(json["gift"])
+        : null,
   );
 
   Map<String, dynamic> toJson() => {

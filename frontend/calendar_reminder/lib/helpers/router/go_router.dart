@@ -2,7 +2,7 @@ import 'package:calendar_reminder/presentation/screens/screens.dart';
 import 'package:go_router/go_router.dart';
 
 final GoRouter router = GoRouter(
-  initialLocation: '/${AdventCalendar.namePage}',
+  initialLocation: '/${WelcomeAdventCalendar.namePage}',
   routes: [
     GoRoute(
       path: '/${LoginScreen.namePage}',
@@ -26,6 +26,12 @@ final GoRouter router = GoRouter(
       path: '/${AdventCalendar.namePage}',
       name: AdventCalendar.namePage,
       builder: (context, state) => AdventCalendar(),
+    )
+,
+    GoRoute(
+      path: '/${WelcomeAdventCalendar.namePage}',
+      name: WelcomeAdventCalendar.namePage,
+      builder: (context, state) => WelcomeAdventCalendar(),
     )
 
     

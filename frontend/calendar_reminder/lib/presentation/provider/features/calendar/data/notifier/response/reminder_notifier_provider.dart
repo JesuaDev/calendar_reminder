@@ -1,8 +1,7 @@
 import 'package:calendar_reminder/core/api/response/error_response.dart';
-import 'package:calendar_reminder/presentation/provider/features/reminders/infraestructure/datasource/reminder_repository_impl_provider.dart';
-import 'package:flutter/widgets.dart';
+import 'package:calendar_reminder/presentation/provider/features/calendar/infraestructure/repository/reminder_repository_impl_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:calendar_reminder/presentation/provider/features/reminders/data/state/response/reminder_state.dart';
+import 'package:calendar_reminder/presentation/provider/features/calendar/data/state/response/reminder_state.dart';
 
 final reminderNotiferProvider =
     NotifierProvider<ReminderNotifier, ReminderState>(ReminderNotifier.new);
@@ -34,7 +33,6 @@ class ReminderNotifier extends Notifier<ReminderState> {
         todaysReminder: response.data,
       );
     } on ErrorEntity catch (e) {
-     
       state = state.copyWith(
         error: ErrorEntity(
           statusCode: e.statusCode,

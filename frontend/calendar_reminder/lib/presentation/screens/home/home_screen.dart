@@ -3,11 +3,11 @@ import 'dart:math';
 import 'package:calendar_reminder/presentation/provider/custom/pages/notifier_page_view.dart';
 import 'package:calendar_reminder/presentation/shared/shared.dart';
 import 'package:flutter/material.dart';
-import 'package:calendar_reminder/presentation/provider/features/reminders/data/state/response/reminder_state.dart';
+import 'package:calendar_reminder/presentation/provider/features/calendar/data/state/response/reminder_state.dart';
 
 import 'package:calendar_reminder/core/theme/app_theme.dart';
 import 'package:calendar_reminder/domain/entities/entities.dart';
-import 'package:calendar_reminder/presentation/provider/features/reminders/data/notifier/response/reminder_notifier_provider.dart';
+import 'package:calendar_reminder/presentation/provider/features/calendar/data/notifier/response/reminder_notifier_provider.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hugeicons/hugeicons.dart';
 

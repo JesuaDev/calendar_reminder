@@ -4,22 +4,19 @@ const tokenFcmModel = require("../../../../models/user/auth/token_fcm.model");
 exports.syncOrAddTokenFCM = async (req, res) => {
     try {
         const { idUser, fcm } = req.body;
-        const tokensFCMUser = await tokenFcmModel.findById(tokenFCM).select('-user');
+
+        console.log(fcm); 
+        const tokensFCMUser = await tokenFcmModel.find({fcm}).select('-user');
 
         const update = { fcm };
         if (idUser) update.user = idUser;
 
-        if (!tokensFCMUser.fcm) {
-            await tokenFcmModel.updateOne(
-                {
-                    fcm,
-                    $push: update
-                });
-        } else if (tokensFCMUser.fcm != tokenFCM) {
-            await tokenFcmModel.updateOne({
-                fcm,
-                $set: fcm
-            });
+        if (tokensFCMUser.fcm != fcm) {
+           await tokenFcmModel.updateOne(
+    { fcm },                  
+    { $set: update },          
+    { upsert: true }          
+);
 
         } else {
             return res.status(200).json({ status: 200, message: "Todo esta sincronizado." })

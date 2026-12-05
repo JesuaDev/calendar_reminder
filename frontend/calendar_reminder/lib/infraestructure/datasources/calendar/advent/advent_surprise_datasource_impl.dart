@@ -35,6 +35,7 @@ class AdventSurpriseDatasourceImpl implements AdventSurpriseDatasource {
     } on DioException catch (e) {
       throw ErrorHandling.mapDioException(e);
     } on TypeError catch (_) {
+    
       throw ErrorHandling.typeError();
     } on FormatException catch (e) {
       debugPrint("FORMAT: ${e.message}");

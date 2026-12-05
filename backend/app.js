@@ -4,7 +4,9 @@ const express = require('express');
 const app = express();
 const PORT = process.env.PORT || 3000;
 const  connection = require('./config/database/connection_mongodb'); 
+const {cronAdvent} = require('./jobs/cron_advent.job');
 
+cronAdvent(); 
 
 const cors = require('cors');
 const corsConfiguration = {

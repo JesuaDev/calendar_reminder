@@ -13,7 +13,7 @@ class TokenFcmNotifier extends Notifier<FcmState> {
   @override
   FcmState build() => FcmState();
 
-  Future<void> saveUpdateTokenFCM(String? idUser) async {
+  Future<void> saveUpdateTokenFCM({String? idUser}) async {
     try {
       final tokenFCM = await FcmService().getTokenFCM();
 

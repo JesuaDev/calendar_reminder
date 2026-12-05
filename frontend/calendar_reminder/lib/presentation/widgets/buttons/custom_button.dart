@@ -8,6 +8,7 @@ class CustomButton extends StatelessWidget {
   final String hint;
   final VoidCallback? onTap;
   final dynamic icon;
+  final double radius; 
 
   const CustomButton({
     super.key,
@@ -16,6 +17,7 @@ class CustomButton extends StatelessWidget {
     required this.color,
     this.onTap,
     this.icon,
+    this.radius = 25,
   });
 
   @override
@@ -31,7 +33,7 @@ class CustomButton extends StatelessWidget {
             width: 1,
             color: isFilled ? Colors.transparent : color,
           ),
-          borderRadius: BorderRadius.circular(25),
+          borderRadius: BorderRadius.circular(radius),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
