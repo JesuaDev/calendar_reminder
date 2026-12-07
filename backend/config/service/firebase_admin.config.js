@@ -1,10 +1,14 @@
- 
-const admin = require('firebase-admin');
-const tokenAccess = require('./services/token/firebaseServiceAccount.json')
+ const { initializeApp, cert, getApps } = require('firebase-admin/app');
+ const { getMessaging } = require('firebase-admin/messaging');
+const tokenAccess = require('../../services/token/firebaseServiceAccount.json')
 
-if(!admin.getApps.length) {
-    admin.initializeApp({credential: admin.credential.cert(tokenAccess)}); 
+
+if (!getApps().length) {
+  initializeApp({
+    credential: cert(tokenAccess),
+  });
 }
 
+const messasing = getMessaging(); 
 
-module.exports = admin; 
+module.exports = messasing; 

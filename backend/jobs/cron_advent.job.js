@@ -1,6 +1,6 @@
 
 const cron = require('node-cron');
-const admin = require('firebase-admin');
+const messaging = require('../config/service/firebase_admin.config');
 const Device = require('../models/user/auth/token_fcm.model');
 const AdventItem = require('../models/calendar/advent/advent_calendar.model');
 
@@ -17,11 +17,11 @@ const notifyAll = async (item, day) => {
     const tokens = (await Device.find().select('fcm')).map(d => d.fcm);
     if (!tokens.length) return;
 
-    await admin.messaging().sendEachForMulticast({
+    await messaging.sendEachForMulticast({
         tokens,
         notification: {
-            title: '🎄💙 ¡Un nouveau jour, une nouvelle petite surprise. Je t aime.!',
-            body: item.title ?? `Ya está disponible el día ${day}`,
+            title: '🎄Je t aime.!💙',
+            body: "¡Un nouveau jour, une nouvelle petite surprise."?? `Ya está disponible el día ${day}`,
         },
         data: { type: 'advent', day: String(day) },
     });
