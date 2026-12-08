@@ -9,8 +9,8 @@ const LAST_DAY = 24;
  
 const unlockTodayItem = (day) =>
     AdventItem.findOneAndUpdate(
-        { day, unlocked: false },
-        { $set: { unlocked: true } }
+           { day, isUnlock: false },
+        { $set: { isUnlock: true } }
     );
  
 const notifyAll = async (item, day) => {
@@ -41,7 +41,7 @@ const runAdvent = async () => {
 };
 
 exports.cronAdvent = () => {
-    cron.schedule('0 0 * * *', async () => {
+    cron.schedule('05 0 * * *', async () => {
         try {
             await runAdvent();
             console.log("Todo bien")
