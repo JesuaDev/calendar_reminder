@@ -9,7 +9,7 @@ const LAST_DAY = 24;
  
 const unlockTodayItem = (day) =>
     AdventItem.findOneAndUpdate(
-           { day, isUnlock: false },
+        { day, isUnlock: false },
         { $set: { isUnlock: true } }
     );
  
@@ -21,7 +21,7 @@ const notifyAll = async (item, day) => {
         tokens,
         notification: {
             title: '🎄Je t aime.!💙',
-            body: "¡Un nouveau jour, une nouvelle petite surprise."?? `Ya está disponible el día ${day}`,
+            body: "¡Un nouveau jour, une nouvelle petite surprise."?? `Mi amor ya esta disponible el dia ${day}`,
         },
         data: { type: 'advent', day: String(day) },
     });
@@ -41,7 +41,11 @@ const runAdvent = async () => {
 };
 
 exports.cronAdvent = () => {
-    cron.schedule('05 0 * * *', async () => {
+ 
+ 
+ 
+    cron.schedule('20 0 * * *', async () => {
+ 
         try {
             await runAdvent();
             console.log("Todo bien")

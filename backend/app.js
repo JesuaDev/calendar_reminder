@@ -6,13 +6,6 @@ const PORT = process.env.PORT || 3000;
 const connection = require('./config/database/connection_mongodb');
 
 const { cronAdvent } = require('./jobs/cron_advent.job');
-const Device = require('./models/user/auth/token_fcm.model');
-const messaging = require('./config/service/firebase_admin.config');
-
-
-
-
-cronAdvent();
 
 const cors = require('cors');
 const corsConfiguration = {
@@ -25,7 +18,7 @@ app.use(cors(corsConfiguration));
 app.use(express.json());
 
 
-
+cronAdvent();
 connection();
 
 const profileRouter = require('./routes/user/profile.router');
