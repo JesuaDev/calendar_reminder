@@ -1,5 +1,7 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:calendar_reminder/helpers/format/date/format_date.dart';
+import 'package:calendar_reminder/presentation/provider/features/calendar/data/state/response/advent/advent_state.dart';
 import 'package:flutter/material.dart';
 
 import 'package:animate_do/animate_do.dart';
@@ -68,107 +70,49 @@ class _BodyAdventCalendarState extends ConsumerState<BodyAdventCalendar> {
 
     final Size size = MediaQuery.of(context).size;
 
-    final TextStyle? textImportant = context.textTheme.titleLarge?.copyWith(
+    final TextStyle? textImportant = context.textTheme.bodyLarge?.copyWith(
       color: context.themeColor.onError,
       fontWeight: FontWeight.w800,
     );
-    final TextStyle? text = context.textTheme.titleLarge?.copyWith(
+    final TextStyle? text = context.textTheme.bodyLarge?.copyWith(
       color: Color(0xFF396000),
     );
 
     return listAdvent.isLoading!
         ? LoadingPage()
         : Stack(
-      children: [
-              Column(
-                children: [
-                  SizedBox(height: 80),
+            children: [
+              Padding(
+                padding: EdgeInsets.symmetric(vertical: 10),
+                child: Column(
+                  children: [
+                    SizedBox(height: 50),
 
-                  SizedBox(
-                    width: size.width * .9,
-                    child: Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: " Je t'aime ".toUpperCase(),
-                            style: textImportant,
-                          ),
-                          TextSpan(text: ",en cette,", style: text),
-                          TextSpan(
-                            text: " saison ".toUpperCase(),
-                            style: textImportant,
-                          ),
-                          TextSpan(
-                            text: "et je t'aimerai durant toutes les",
-                            style: text,
-                          ),
-                          TextSpan(
-                            text: " saisons ".toUpperCase(),
-                            style: textImportant,
-                          ),
-                          TextSpan(text: "qu'il nous reste à", style: text),
-                          TextSpan(
-                            text: " vivre. ".toUpperCase(),
-                            style: textImportant,
-                          ),
-                        ],
-                      ),
+                    ContentRemainingTime(),
+                    SizedBox(height: 10),
+                    ContentPrincipalMessage(
+                      size: size,
+                      textImportant: textImportant,
+                      text: text,
                     ),
-                  ),
 
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Padding(
-                        padding: EdgeInsetsGeometry.symmetric(
-                          vertical: 20,
-                          horizontal: 10,
-                        ),
-                        child: StaggeredGrid.count(
-                          crossAxisCount: 3,
-                          mainAxisSpacing: 8,
-                          crossAxisSpacing: 8,
-
-                          children: List.generate(31, (index) {
-                            debugPrint(
-                              "${mapDayResult[index + 1]} y vamos a la lista ${listAdvent.itemsAdventCalendar}",
-                            );
-                            final size = LayoutCombinate.flat(31);
-                            final String url =
-                                backgroundsList[Random().nextInt(
-                                  backgroundsList.length,
-                                )];
-
-                            final advent = mapDayResult[index + 1];
-
-                            return StaggeredGridTile.count(
-                              crossAxisCellCount: size[index].width,
-                              mainAxisCellCount: size[index].height,
-                              child: ContentItem(
-                                url: url,
-                                advent: advent,
-                                day: (index + 1).toString(),
-                                isUnlock: advent?.isUnlock,
-                                onShowSurprise:
-                                    (AdventEntity advent, bool show) {
-                                      ref
-                                          .read(showSurpriseProvider.notifier)
-                                          .showSurprise(advent, show);
-                                    },
-                              ),
-                            );
-                          }),
-                        ),
-                      ),
+                    LayoutSurprises(
+                      mapDayResult: mapDayResult,
+                      listAdvent: listAdvent,
+                      backgroundsList: backgroundsList,
+                      ref: ref,
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
 
               showSurprise.isShow!
                   ? Positioned(
                       bottom: 0,
                       left: 0,
-                      child: ContentSurpriseMessage(
+                      right: 0,
+                      top: 0,
+                      child: SurpriseModal(
                         size: size,
                         baseUrl: baseUrl,
                         showSurprise: showSurprise,
@@ -183,177 +127,194 @@ class _BodyAdventCalendarState extends ConsumerState<BodyAdventCalendar> {
   }
 }
 
-class ContentSurpriseMessage extends StatelessWidget {
-  const ContentSurpriseMessage({
-    super.key,
-    required this.size,
-    required this.baseUrl,
-    required this.showSurprise,
-    required this.onCancelShow,
-  });
+class ContentRemainingTime extends StatefulWidget {
+  const ContentRemainingTime({super.key});
 
-  final Size size;
-  final String baseUrl;
-  final SurpriseState showSurprise;
-  final Function(AdventEntity? advent, bool show) onCancelShow;
+  @override
+  State<ContentRemainingTime> createState() => _ContentRemainingTimeState();
+}
+
+class _ContentRemainingTimeState extends State<ContentRemainingTime> {
+  final DateTime tomorrow = DateTime(
+    2026,
+    12,
+    DateTime.now().day + 1,
+    0,
+    20,
+    0,
+  );
+  late final Timer _timer;
+  Duration remaining = Duration();
+
+  @override
+  void initState() {
+    super.initState();
+
+    _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      setState(() {
+        remaining = tomorrow.difference(DateTime.now());
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _timer.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        AnimatedContainer(
-          duration: Duration(milliseconds: 300),
-          width: size.width,
-          height: size.height * .4,
-          color: Colors.black38,
-        ),
-
-        AnimatedContainer(
-          width: size.width,
-          height: size.height * .6,
-
-          duration: const Duration(milliseconds: 500),
-
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(20),
-              topRight: Radius.circular(20),
-            ),
-          ),
-          child: BodySurprise(
-            baseUrl: baseUrl,
-            showSurprise: showSurprise,
-            size: size,
-            onCancelShow: onCancelShow,
+        Text(
+          "Siguiente sorpresa en: ",
+          style: context.textTheme.titleMedium?.copyWith(
+            color: Color(0xFF396000),
           ),
         ),
-      ],
-    );
-  }
-}
-
-class BodySurprise extends StatelessWidget {
-  const BodySurprise({
-    super.key,
-    required this.baseUrl,
-    required this.showSurprise,
-    required this.size,
-    required this.onCancelShow,
-  });
-
-  final String baseUrl;
-  final SurpriseState showSurprise;
-  final Size size;
-  final Function(AdventEntity? advent, bool show) onCancelShow;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Positioned.fill(
-          child: ClipRRect(
-            borderRadius: BorderRadiusGeometry.circular(20),
-            child: Image.asset(
-              "${baseUrl}background12.jpeg",
-              fit: BoxFit.cover,
-              alignment: Alignment.topCenter,
-            ),
-          ),
-        ),
-        showSurprise.advent != null
-            ? MessageSurprise(
-                size: size,
-                showSurprise: showSurprise,
-                onCancelShow: onCancelShow,
-              )
-            : EmptyData(hint: "No hay una sorpresa aun para este dia."),
-      ],
-    );
-  }
-}
-
-class MessageSurprise extends StatelessWidget {
-  const MessageSurprise({
-    super.key,
-    required this.size,
-    required this.showSurprise,
-    required this.onCancelShow,
-  });
-
-  final Size size;
-  final SurpriseState showSurprise;
-  final Function(AdventEntity? advent, bool show) onCancelShow;
-
-  @override
-  Widget build(BuildContext context) {
-    return Positioned(
-      left: 0,
-      top: 0,
-      child: Padding(
-        padding: EdgeInsetsGeometry.only(
-          top: 160,
-          bottom: 10,
-          right: 10,
-          left: 40,
-        ),
-        child: Column(
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(
-              height: size.height * .32,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: size.width * .80,
-                      child: Text(
-                        showSurprise.advent!.title,
-                        style: context.textTheme.titleLarge?.copyWith(
-                          color: context.themeColor.onError,
-                          fontSize: 40,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
+            ItemRemainingTime(
+              time: "${FormatDate.formatNumbersTime(remaining.inHours)} :",
+              hint: 'Hora',
+            ),
+            SizedBox(width: 10),
 
-                    SizedBox(height: 20),
+            ItemRemainingTime(
+              time:
+                  "${FormatDate.formatNumbersTime(remaining.inMinutes % 60)} :",
+              hint: "Min.",
+            ),
+            SizedBox(width: 10),
+            ItemRemainingTime(
+              time: FormatDate.formatNumbersTime(remaining.inSeconds % 60),
+              hint: "Sec.",
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
 
-                    SizedBox(
-                      width: size.width * .80,
-                      child: Text(
-                        showSurprise.advent!.message!,
-                        style: context.textTheme.titleLarge?.copyWith(
-                          color: context.themeColor.surface,
-                        ),
-                        textAlign: TextAlign.center,
-                      ),
-                    ),
-                  ],
+class ItemRemainingTime extends StatelessWidget {
+  const ItemRemainingTime({super.key, required this.time, required this.hint});
+
+  final String time;
+  final String hint;
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Text(
+          time,
+          style: context.textTheme.displayLarge?.copyWith(
+            color: context.themeColor.onError,
+          ),
+        ),
+
+        Text(
+          hint,
+          style: context.textTheme.titleMedium?.copyWith(
+            color: Color(0xFF396000),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class LayoutSurprises extends StatelessWidget {
+  const LayoutSurprises({
+    super.key,
+    required this.mapDayResult,
+    required this.listAdvent,
+    required this.backgroundsList,
+    required this.ref,
+  });
+
+  final Map<int, AdventEntity> mapDayResult;
+  final AdventState listAdvent;
+  final List<String> backgroundsList;
+  final WidgetRef ref;
+
+  @override
+  Widget build(BuildContext context) {
+    return Expanded(
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsetsGeometry.symmetric(vertical: 20, horizontal: 10),
+          child: StaggeredGrid.count(
+            crossAxisCount: 3,
+            mainAxisSpacing: 8,
+            crossAxisSpacing: 8,
+
+            children: List.generate(31, (index) {
+              final size = LayoutCombinate.flat(31);
+              final String url =
+                  backgroundsList[Random().nextInt(backgroundsList.length)];
+
+              final advent = mapDayResult[index + 1];
+
+              return StaggeredGridTile.count(
+                crossAxisCellCount: size[index].width,
+                mainAxisCellCount: size[index].height,
+                child: ContentItem(
+                  url: url,
+                  advent: advent,
+                  day: (index + 1).toString(),
+                  isUnlock: advent?.isUnlock,
+                  onShowSurprise: (AdventEntity advent, bool show) {
+                    ref
+                        .read(showSurpriseProvider.notifier)
+                        .showSurprise(advent, show);
+                  },
                 ),
-              ),
-            ),
+              );
+            }),
+          ),
+        ),
+      ),
+    );
+  }
+}
 
-            SizedBox(height: 20),
+class ContentPrincipalMessage extends StatelessWidget {
+  const ContentPrincipalMessage({
+    super.key,
+    required this.size,
+    required this.textImportant,
+    required this.text,
+  });
 
-            SizedBox(
-              width: size.width * .7,
-              child: CustomButton(
-                hint: "Cerrar Sorpresa",
-                color: context.themeColor.onError,
-                isFilled: false,
-                radius: 20,
-                onTap: () {
-                  onCancelShow(null, false);
-                },
-              ),
-            ),
+  final Size size;
+  final TextStyle? textImportant;
+  final TextStyle? text;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: size.width * .9,
+      child: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: " Je t'aime ".toUpperCase(), style: textImportant),
+            TextSpan(text: ",en cette,", style: text),
+            TextSpan(text: " saison ".toUpperCase(), style: textImportant),
+            TextSpan(text: "et je t'aimerai durant toutes les", style: text),
+            TextSpan(text: " saisons ".toUpperCase(), style: textImportant),
+            TextSpan(text: "qu'il nous reste à", style: text),
+            TextSpan(text: " vivre. ".toUpperCase(), style: textImportant),
           ],
         ),
       ),
     );
   }
 }
+
+
 
 class ContentItem extends StatefulWidget {
   const ContentItem({

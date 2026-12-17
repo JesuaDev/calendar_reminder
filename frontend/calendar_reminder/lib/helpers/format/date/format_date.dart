@@ -18,4 +18,10 @@ class FormatDate {
     final DateTime now = DateTime.now();
     return DateFormat("MMM", 'es').format(now);
   }
+
+  static String formatNumbersTime(int time) {
+    if (time > 9) return time.toString();
+
+    return "0$time";
+  }
 }

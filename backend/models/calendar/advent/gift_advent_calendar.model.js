@@ -8,7 +8,7 @@ const giftSchema = new mongoose.Schema(
         imageGift : {type: String}, 
         typeGift: {
             type: String, 
-            enum: ["regalo", "cupon"], 
+            enum: ["regalo", "cupon", "video", "musica", "decorativo"], 
             default: "regalo"
         }
     }

@@ -1,9 +1,8 @@
 import 'package:calendar_reminder/core/extensions/extensions.dart';
 import 'package:calendar_reminder/presentation/screens/calendar/season/advent_calendar.dart';
-import 'package:calendar_reminder/presentation/widgets/widgets.dart';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:hugeicons/hugeicons.dart';
 
 class WelcomeAdventCalendar extends StatelessWidget {
   static const namePage = 'welcome-advent';
@@ -32,16 +31,13 @@ class BodyWelcomeAdventCalendar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsetsGeometry.symmetric(vertical: 20, horizontal: 10),
-      child: PageView(
-        children: [ContentPagePresentation(size: size, baseUrl: baseUrl)],
-      ),
+    return PageView(
+      children: [ContentPagePresentation(size: size, baseUrl: baseUrl)],
     );
   }
 }
 
-class ContentPagePresentation extends StatelessWidget {
+class ContentPagePresentation extends StatefulWidget {
   const ContentPagePresentation({
     super.key,
     required this.size,
@@ -52,64 +48,134 @@ class ContentPagePresentation extends StatelessWidget {
   final String baseUrl;
 
   @override
+  State<ContentPagePresentation> createState() =>
+      _ContentPagePresentationState();
+}
+
+class _ContentPagePresentationState extends State<ContentPagePresentation>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController animationController;
+  late final Animation<double> animationAlignment;
+  bool isAnimating = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    animationController = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 7),
+    );
+
+    animationAlignment = Tween(begin: 1.0, end: -1.0).animate(
+      CurvedAnimation(parent: animationController, curve: Curves.easeInOut),
+    );
+  }
+
+  @override
+  void dispose() {
+    animationController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Stack(
+      fit: StackFit.expand,
       children: [
+        AnimatedBuilder(
+          animation: animationAlignment,
+          builder: (context, child) => ClipRect(
+            child: OverflowBox(
+              alignment: Alignment(0, animationAlignment.value),
+              maxHeight: MediaQuery.sizeOf(context).height * 1.5,
+              child: Image.asset(
+                '${widget.baseUrl}ArbolNavidad.webp',
+                height: MediaQuery.sizeOf(context).height * 1.5,
+
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
+        ),
         Positioned(
+          top: 0,
           bottom: 0,
-          right: 0,
           left: 0,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              SizedBox(
-                height: size.height * .8,
-                child: Image.asset(
-                  "${baseUrl}Arbol_navidad.png",
-                  fit: BoxFit.contain,
-                  alignment: Alignment.bottomCenter,
-                ),
-              ),
-              SizedBox(
-                width: size.width * .8,
-                child: Text(
-                  "calendrier de l'Avent".toUpperCase(),
-                  style: context.textTheme.displayLarge?.copyWith(
-                    color: context.themeColor.onError,
-                  ),
-                ),
-              ),
-              SizedBox(height: 10),
+          right: 0,
+          child: Padding(
+            padding: EdgeInsets.only(bottom: 20, left: 20, right: 20),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
 
-              SizedBox(
-                width: size.width * .8,
-                height: 110,
-                child: SingleChildScrollView(
-                  child: Text(
-                    "En esta navidad quiero ser muy feliz a tu lado, asi como lo e sido estos dos meses, son dos meses tan maravillosos, increibles, y que los mantengo tanto en mi corazon, eres la persona que me hace feliz, muy feliz, eres la persona que me llena de tanto amor, gracias. Te amo, y espero te guste este pequeño regalo",
-                    style: context.textTheme.bodyMedium?.copyWith(
-                      fontSize: 16,
-                      color: context.themeColor.onSurface.withValues(alpha: .6),
+              children: [
+                SizedBox(
+                  width: widget.size.width * .9,
+                  child: AnimatedOpacity(
+                    opacity: isAnimating ? 0.0 : 1.0,
+                    duration: Duration(milliseconds: 200),
+                    child: Text(
+                      "calendrier de l'Avent".toUpperCase(),
+                      style: context.textTheme.displayLarge?.copyWith(
+                        color: Colors.white,
+                      ),
+                      textAlign: TextAlign.center,
                     ),
-                    textAlign: TextAlign.center,
                   ),
                 ),
-              ),
 
-              SizedBox(height: 50),
-        
-              SizedBox(
-                width: size.width * .8,
-                child: CustomButton(
-                  hint: "Continuar",
-                  icon: HugeIcons.strokeRoundedArrowRight01,
-                  isFilled: true,
-                  color: context.themeColor.onError,
-                  onTap: () => context.pushNamed(AdventCalendar.namePage),
+                SizedBox(
+                  width: widget.size.width * .8,
+
+                  child: AnimatedOpacity(
+                    opacity: isAnimating ? 0.0 : 1.0,
+                    duration: Duration(milliseconds: 200),
+                    child: Text(
+                      "La navidad más linda porque te tengo a ti en mi vida.",
+                      style: context.textTheme.bodyMedium?.copyWith(
+                        fontSize: 16,
+                        color: Colors.white60,
+                        fontWeight: FontWeight.bold,
+                      ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
-              )
-            ],
+
+                SizedBox(height: 10),
+
+                InkWell(
+                  onTap: () async {
+                    setState(() {
+                      isAnimating = true;
+                    });
+
+                    await animationController.forward();
+                    if (!mounted) return;
+
+                    setState(() {
+                      isAnimating = false;
+                    });
+                    context.pushNamed(AdventCalendar.namePage);
+                  },
+                  child: AnimatedOpacity(
+                    duration: Duration(milliseconds: 200),
+                    opacity: isAnimating ? 0.0 : 1.0,
+                    child: Container(
+                      width: widget.size.width * .4,
+                      decoration: BoxDecoration(
+                        color: context.themeColor.onError,
+                      ),
+                      padding: EdgeInsets.symmetric(
+                        vertical: 10,
+                        horizontal: 15,
+                      ),
+                      child: Center(child: Text("continuar".toUpperCase())),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ],

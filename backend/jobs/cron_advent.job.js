@@ -42,8 +42,6 @@ const runAdvent = async () => {
 
 exports.cronAdvent = () => {
  
- 
- 
     cron.schedule('20 0 * * *', async () => {
  
         try {
