@@ -1,14 +1,15 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
+
 import 'package:calendar_reminder/helpers/format/date/format_date.dart';
 import 'package:calendar_reminder/presentation/provider/features/calendar/data/state/response/advent/advent_state.dart';
-import 'package:flutter/material.dart';
 
 import 'package:animate_do/animate_do.dart';
 import 'package:calendar_reminder/core/extensions/extensions.dart';
 import 'package:calendar_reminder/domain/entities/calendar/advent/advent_entity.dart';
 import 'package:calendar_reminder/presentation/provider/custom/pages/show_surprise_provider.dart';
-import 'package:calendar_reminder/presentation/provider/custom/pages/state/surprise_state.dart';
 import 'package:calendar_reminder/presentation/provider/features/auth/data/notifier/response/token_fcm_notifier.dart';
 import 'package:calendar_reminder/presentation/provider/features/calendar/data/notifier/response/advent/advent_notifier_provider.dart';
 
@@ -41,7 +42,10 @@ class _BodyAdventCalendarState extends ConsumerState<BodyAdventCalendar> {
     super.initState();
 
     Future.microtask(() {
-      ref.read(tokenFCMNotifierProvider.notifier).saveUpdateTokenFCM();
+      if (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS) {
+        ref.read(tokenFCMNotifierProvider.notifier).saveUpdateTokenFCM();
+      }
       ref.read(adventNotifierProvider.notifier).getUnlockItemAdven();
     });
   }
@@ -80,49 +84,53 @@ class _BodyAdventCalendarState extends ConsumerState<BodyAdventCalendar> {
 
     return listAdvent.isLoading!
         ? LoadingPage()
-        : Stack(
-            children: [
-              Padding(
-                padding: EdgeInsets.symmetric(vertical: 10),
-                child: Column(
-                  children: [
-                    SizedBox(height: 50),
+        : RefreshIndicator(
+            onRefresh: () =>
+                ref.read(adventNotifierProvider.notifier).getUnlockItemAdven(),
+            child: Stack(
+              children: [
+                Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  child: Column(
+                    children: [
+                      SizedBox(height: 50),
 
-                    ContentRemainingTime(),
-                    SizedBox(height: 10),
-                    ContentPrincipalMessage(
-                      size: size,
-                      textImportant: textImportant,
-                      text: text,
-                    ),
-
-                    LayoutSurprises(
-                      mapDayResult: mapDayResult,
-                      listAdvent: listAdvent,
-                      backgroundsList: backgroundsList,
-                      ref: ref,
-                    ),
-                  ],
-                ),
-              ),
-
-              showSurprise.isShow!
-                  ? Positioned(
-                      bottom: 0,
-                      left: 0,
-                      right: 0,
-                      top: 0,
-                      child: SurpriseModal(
+                      ContentRemainingTime(),
+                      SizedBox(height: 10),
+                      ContentPrincipalMessage(
                         size: size,
-                        baseUrl: baseUrl,
-                        showSurprise: showSurprise,
-                        onCancelShow: (advent, show) => ref
-                            .read(showSurpriseProvider.notifier)
-                            .showSurprise(advent, false),
+                        textImportant: textImportant,
+                        text: text,
                       ),
-                    )
-                  : SizedBox.shrink(),
-            ],
+
+                      LayoutSurprises(
+                        mapDayResult: mapDayResult,
+                        listAdvent: listAdvent,
+                        backgroundsList: backgroundsList,
+                        ref: ref,
+                      ),
+                    ],
+                  ),
+                ),
+
+                showSurprise.isShow!
+                    ? Positioned(
+                        bottom: 0,
+                        left: 0,
+                        right: 0,
+                        top: 0,
+                        child: SurpriseModal(
+                          size: size,
+                          baseUrl: baseUrl,
+                          showSurprise: showSurprise,
+                          onCancelShow: (advent, show) => ref
+                              .read(showSurpriseProvider.notifier)
+                              .showSurprise(advent, false),
+                        ),
+                      )
+                    : SizedBox.shrink(),
+              ],
+            ),
           );
   }
 }
@@ -383,7 +391,8 @@ class _ContentItemState extends State<ContentItem> {
   void dispose() {
     _timer?.cancel();
 
-    animationControllerShakeX?.dispose();
+    //!! = Poner a prueba si no da error al no tenerlo
+    //  animationControllerShakeX?.dispose(); 
     super.dispose();
   }
 

@@ -9,6 +9,7 @@ class GiftMapper {
     title: modelResponse.title,
     message: modelResponse.message,
     imageGift: modelResponse.imageGift,
+    multimedia: modelResponse.multimedia,
     typeGift: modelResponse.typeGift,
   );
 }

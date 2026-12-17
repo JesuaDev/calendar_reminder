@@ -4,6 +4,7 @@ class GiftModelResponse {
   final String? message;
   final String? imageGift;
   final String typeGift;
+  final String multimedia;
 
   GiftModelResponse({
     required this.id,
@@ -11,6 +12,7 @@ class GiftModelResponse {
     required this.message,
     required this.imageGift,
     required this.typeGift,
+    required this.multimedia,
   });
 
   factory GiftModelResponse.fromJson(Map<String, dynamic> json) =>
@@ -20,6 +22,7 @@ class GiftModelResponse {
         message: json["message"] ?? ' ',
         imageGift: json["imageGift"] ?? '',
         typeGift: json["typeGift"] ?? '',
+        multimedia: json["multimedia"] ?? '',
       );
 
   Map<String, dynamic> toJson() => {
@@ -28,5 +31,6 @@ class GiftModelResponse {
     "message": message,
     "imageGift": imageGift,
     "typeGift": typeGift,
+    "multimedia": multimedia
   };
 }

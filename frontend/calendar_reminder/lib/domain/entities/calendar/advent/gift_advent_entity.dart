@@ -3,6 +3,7 @@ class GiftAdventEntity {
   final String title;
   final String? message;
   final String? imageGift;
+  final String? multimedia; 
   final String typeGift;
 
   GiftAdventEntity({
@@ -11,5 +12,6 @@ class GiftAdventEntity {
     this.message,
     this.imageGift,
     required this.typeGift,
+    this.multimedia,
   });
 }

@@ -1,12 +1,15 @@
 import 'package:animate_do/animate_do.dart';
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:calendar_reminder/core/extensions/theme/color_scheme_extension.dart';
 import 'package:calendar_reminder/core/extensions/theme/font_scheme_extension.dart';
 import 'package:calendar_reminder/core/theme/images_loading.dart';
 import 'package:calendar_reminder/domain/entities/calendar/advent/advent_entity.dart';
+import 'package:calendar_reminder/domain/entities/calendar/advent/gift_advent_entity.dart';
 import 'package:calendar_reminder/presentation/provider/custom/pages/state/surprise_state.dart';
 import 'package:calendar_reminder/presentation/shared/shared.dart';
 
 import 'package:calendar_reminder/presentation/widgets/feedback/empty_data.dart';
+import 'package:calendar_reminder/presentation/widgets/feedback/loading_page.dart';
 import 'package:flutter/material.dart';
 
 class SurpriseModal extends StatelessWidget {
@@ -120,7 +123,12 @@ class MessageSurprise extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final GiftAdventEntity? gift = showSurprise.advent?.gift;
+    //?Validations
     final bool giftNotNull = showSurprise.advent!.gift != null;
+    final bool isPhotograph = gift!.typeGift == "fotografia";
+    final bool isVideo = gift.typeGift == "video";
+    final bool isMusic = gift.typeGift == "musica";
 
     return Positioned(
       left: 0,
@@ -144,26 +152,33 @@ class MessageSurprise extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        SizedBox(
-                          width: constraints.maxWidth * .90,
-                          child: Text(
-                            showSurprise.advent!.title,
-                            style: context.textTheme.titleLarge?.copyWith(
-                              color: context.themeColor.onError,
-                              fontSize: 40,
+                        if (!(giftNotNull && (isPhotograph || isVideo)))
+                          SizedBox(
+                            width: constraints.maxWidth * .90,
+                            child: Text(
+                              showSurprise.advent!.title,
+                              style: context.textTheme.titleLarge?.copyWith(
+                                color: context.themeColor.onError,
+                                fontSize: 40,
+                              ),
+                              textAlign: TextAlign.center,
                             ),
-                            textAlign: TextAlign.center,
                           ),
-                        ),
 
                         SizedBox(height: 20),
 
-                        if (giftNotNull &&
-                            showSurprise.advent!.gift!.typeGift == "musica")
+                        if (giftNotNull && isMusic)
                           MusicPlayer(
-                            url: showSurprise.advent!.gift!.imageGift!,
+                            url: showSurprise.advent!.gift!.multimedia!,
                             constraint: constraints.maxWidth,
                             baseUrlImage: baseUrl,
+                          ),
+
+                        if (giftNotNull && (isPhotograph || isVideo))
+                          MultimediaFrame(
+                            gift: gift,
+                            showSurprise: showSurprise,
+                            constraint: constraints.maxWidth * .8,
                           ),
 
                         SizedBox(
@@ -172,9 +187,9 @@ class MessageSurprise extends StatelessWidget {
                             showSurprise.advent!.message!,
                             style: !giftNotNull
                                 ? context.textTheme.titleLarge?.copyWith(
-                              color: context.themeColor.surface,
+                                    color: context.themeColor.surface,
                                   )
-                                : context.textTheme.bodyLarge?.copyWith(
+                                : context.textTheme.bodyMedium?.copyWith(
                                     color: context.themeColor.surface,
                                   ),
                             textAlign: TextAlign.center,
@@ -202,6 +217,56 @@ class MessageSurprise extends StatelessWidget {
             );
           },
         ),
+      ),
+    );
+  }
+}
+
+class MultimediaFrame extends StatelessWidget {
+  const MultimediaFrame({
+    super.key,
+    required this.gift,
+    required this.showSurprise,
+    required this.constraint,
+  });
+
+  final GiftAdventEntity? gift;
+  final SurpriseState showSurprise;
+  final double constraint;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(color: Colors.white),
+      margin: EdgeInsets.only(bottom: 30),
+      padding: EdgeInsets.only(top: 8, left: 8, right: 8, bottom: 15),
+      child: Column(
+        children: [
+          gift!.typeGift == "fotografia"
+              ? CachedNetworkImage(
+                  imageUrl: gift!.multimedia!,
+                  placeholder: (context, url) {
+                    return LoadingPage();
+                  },
+                )
+              : SizedBox(
+                  width: constraint,
+                  height: 300,
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: CustomVideoPlayer(url: gift!.multimedia!),
+                  ),
+                ),
+          SizedBox(height: 20),
+          Text(
+            showSurprise.advent!.title,
+            style: context.textTheme.titleLarge?.copyWith(
+              color: context.themeColor.surface,
+              fontSize: 20,
+            ),
+            textAlign: TextAlign.center,
+          ),
+        ],
       ),
     );
   }
