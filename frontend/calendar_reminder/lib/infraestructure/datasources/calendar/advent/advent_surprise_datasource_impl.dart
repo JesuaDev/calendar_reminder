@@ -22,6 +22,8 @@ class AdventSurpriseDatasourceImpl implements AdventSurpriseDatasource {
       final int? statusCode = response.statusCode;
       final String? message = body["message"];
 
+      debugPrint("$dataAdvent");
+
       final List<AdventCalendarSurpriseModelResponse> adventModelList =
           dataAdvent
               .map((item) => AdventCalendarSurpriseModelResponse.fromJson(item))
@@ -33,9 +35,10 @@ class AdventSurpriseDatasourceImpl implements AdventSurpriseDatasource {
         data: adventModelList,
       );
     } on DioException catch (e) {
+      debugPrint("$e");
       throw ErrorHandling.mapDioException(e);
-    } on TypeError catch (_) {
-    
+    } on TypeError catch (e, st) {
+      debugPrint("$e $st");
       throw ErrorHandling.typeError();
     } on FormatException catch (e) {
       debugPrint("FORMAT: ${e.message}");

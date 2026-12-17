@@ -28,6 +28,7 @@ class AdventNotifier extends Notifier<AdventState> {
         await Future.delayed(minLoadingTime - elapsed);
       }
 
+    
       state = state.copyWith(
         isLoading: false,
         statusCode: response.statusCode,
@@ -35,6 +36,7 @@ class AdventNotifier extends Notifier<AdventState> {
         itemsAdventCalendar: response.data,
       );
     } on ErrorEntity catch (e) {
+   
       state = state.copyWith(
         error: ErrorEntity(
           statusCode: e.statusCode,

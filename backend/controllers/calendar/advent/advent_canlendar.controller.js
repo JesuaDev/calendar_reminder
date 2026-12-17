@@ -26,7 +26,7 @@ exports.postItemCalendar = async (req, res) => {
 
 exports.getUnlockItem = async (req, res) => {
     try {
-        const itemsUnlock = await AdventCalendar.find({isUnlock: {$eq : true}}); 
+        const itemsUnlock = await AdventCalendar.find({isUnlock: {$eq : true}}).populate('gift'); 
 
         if(itemsUnlock.length == 0) return res.status(404).json({status: 404, message: "No hay ningun item desbloqueado"}); 
 

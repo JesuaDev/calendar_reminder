@@ -1,10 +1,10 @@
 import 'package:animate_do/animate_do.dart';
 import 'package:calendar_reminder/core/extensions/theme/color_scheme_extension.dart';
 import 'package:calendar_reminder/core/extensions/theme/font_scheme_extension.dart';
+import 'package:calendar_reminder/core/theme/images_loading.dart';
 import 'package:calendar_reminder/domain/entities/calendar/advent/advent_entity.dart';
 import 'package:calendar_reminder/presentation/provider/custom/pages/state/surprise_state.dart';
 
-import 'package:calendar_reminder/presentation/widgets/buttons/custom_button.dart';
 import 'package:calendar_reminder/presentation/widgets/feedback/empty_data.dart';
 import 'package:flutter/material.dart';
 
@@ -119,6 +119,8 @@ class MessageSurprise extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool giftNotNull = showSurprise.advent!.gift != null;
+
     return Positioned(
       left: 0,
       top: 0,
@@ -154,6 +156,14 @@ class MessageSurprise extends StatelessWidget {
                         ),
 
                         SizedBox(height: 20),
+
+                        if (giftNotNull &&
+                            showSurprise.advent!.gift!.typeGift == "musica")
+                          SizedBox(
+                            width: constraints.maxWidth * .5,
+                            child: Image.asset("${baseUrl}Rocola.gif"),
+                          ),
+
 
                         SizedBox(
                           width: constraints.maxWidth * .90,
