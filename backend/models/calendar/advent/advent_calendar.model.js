@@ -12,16 +12,5 @@ const adventCalendarSchema = new mongoose.Schema(
         gift: {type: mongoose.Types.ObjectId, ref: "Gift"}
     }
 );
-
-userSchema.virtual("gift", {
-    ref: "Gift",
-    localField: "_id",
-    foreignField: "advent",
-    justOne: true
-});
-
-
-userSchema.set("toJSON", { virtuals: true });
-userSchema.set("toObject", { virtuals: true });
-
+ 
 module.exports = mongoose.model("Advent",adventCalendarSchema);
