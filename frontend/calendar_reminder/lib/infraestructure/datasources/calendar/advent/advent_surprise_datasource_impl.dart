@@ -35,10 +35,10 @@ class AdventSurpriseDatasourceImpl implements AdventSurpriseDatasource {
         data: adventModelList,
       );
     } on DioException catch (e) {
-      debugPrint("$e");
+     
       throw ErrorHandling.mapDioException(e);
-    } on TypeError catch (e, st) {
-      debugPrint("$e $st");
+    } on TypeError catch (_) {
+  
       throw ErrorHandling.typeError();
     } on FormatException catch (e) {
       debugPrint("FORMAT: ${e.message}");

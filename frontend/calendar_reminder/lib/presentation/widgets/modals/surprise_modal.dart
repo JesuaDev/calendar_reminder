@@ -4,6 +4,7 @@ import 'package:calendar_reminder/core/extensions/theme/font_scheme_extension.da
 import 'package:calendar_reminder/core/theme/images_loading.dart';
 import 'package:calendar_reminder/domain/entities/calendar/advent/advent_entity.dart';
 import 'package:calendar_reminder/presentation/provider/custom/pages/state/surprise_state.dart';
+import 'package:calendar_reminder/presentation/shared/shared.dart';
 
 import 'package:calendar_reminder/presentation/widgets/feedback/empty_data.dart';
 import 'package:flutter/material.dart';
@@ -159,19 +160,23 @@ class MessageSurprise extends StatelessWidget {
 
                         if (giftNotNull &&
                             showSurprise.advent!.gift!.typeGift == "musica")
-                          SizedBox(
-                            width: constraints.maxWidth * .5,
-                            child: Image.asset("${baseUrl}Rocola.gif"),
+                          MusicPlayer(
+                            url: showSurprise.advent!.gift!.imageGift!,
+                            constraint: constraints.maxWidth,
+                            baseUrlImage: baseUrl,
                           ),
-
 
                         SizedBox(
                           width: constraints.maxWidth * .90,
                           child: Text(
                             showSurprise.advent!.message!,
-                            style: context.textTheme.titleLarge?.copyWith(
+                            style: !giftNotNull
+                                ? context.textTheme.titleLarge?.copyWith(
                               color: context.themeColor.surface,
-                            ),
+                                  )
+                                : context.textTheme.bodyLarge?.copyWith(
+                                    color: context.themeColor.surface,
+                                  ),
                             textAlign: TextAlign.center,
                           ),
                         ),
