@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:math';
+import 'package:calendar_reminder/presentation/shared/navigation/custom_navigation_bar.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -129,6 +130,10 @@ class _BodyAdventCalendarState extends ConsumerState<BodyAdventCalendar> {
                         ),
                       )
                     : SizedBox.shrink(),
+
+
+
+                CustomNavigationBar()
               ],
             ),
           );

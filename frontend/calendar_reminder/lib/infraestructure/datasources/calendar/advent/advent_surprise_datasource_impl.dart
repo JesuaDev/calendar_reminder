@@ -22,7 +22,6 @@ class AdventSurpriseDatasourceImpl implements AdventSurpriseDatasource {
       final int? statusCode = response.statusCode;
       final String? message = body["message"];
 
-      debugPrint("$dataAdvent");
 
       final List<AdventCalendarSurpriseModelResponse> adventModelList =
           dataAdvent

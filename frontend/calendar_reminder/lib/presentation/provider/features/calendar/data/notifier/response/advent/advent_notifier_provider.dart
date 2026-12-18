@@ -1,7 +1,6 @@
 import 'package:calendar_reminder/core/api/response/error_response.dart';
 import 'package:calendar_reminder/presentation/provider/features/calendar/data/state/response/advent/advent_state.dart';
 import 'package:calendar_reminder/presentation/provider/features/calendar/infraestructure/repository/advent_repository_impl_provider.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 final adventNotifierProvider = NotifierProvider<AdventNotifier, AdventState>(

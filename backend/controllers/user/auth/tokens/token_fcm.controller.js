@@ -4,8 +4,7 @@ const tokenFcmModel = require("../../../../models/user/auth/token_fcm.model");
 exports.syncOrAddTokenFCM = async (req, res) => {
     try {
         const { idUser, fcm } = req.body;
-
-        console.log(fcm); 
+ 
         const tokensFCMUser = await tokenFcmModel.find({fcm}).select('-user');
 
         const update = { fcm };

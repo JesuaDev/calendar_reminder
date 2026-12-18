@@ -1,3 +1,4 @@
+import 'package:calendar_reminder/presentation/screens/calendar/season/tree_christmas_scree.dart';
 import 'package:calendar_reminder/presentation/screens/screens.dart';
 import 'package:go_router/go_router.dart';
 
@@ -32,6 +33,17 @@ final GoRouter router = GoRouter(
       path: '/${WelcomeAdventCalendar.namePage}',
       name: WelcomeAdventCalendar.namePage,
       builder: (context, state) => WelcomeAdventCalendar(),
+    ),
+
+    GoRoute(
+      path: '/${TreeChristmasScreen.namePage}',
+      name: TreeChristmasScreen.namePage,
+      builder: (context, state) => TreeChristmasScreen(),
+    ),
+    GoRoute(
+      path: '/${CouponsScreen.namePage}',
+      name: CouponsScreen.namePage,
+      builder: (context, state) => CouponsScreen(),
     )
 
     
