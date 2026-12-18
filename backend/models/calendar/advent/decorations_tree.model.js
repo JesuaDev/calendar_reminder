@@ -20,4 +20,4 @@ const christmasTreeDecoration = new mongoose.Schema({
 );
 
 
-module.exports = mongoose.Model("TreeDecoration", christmasTreeDecoration)
+module.exports = mongoose.model("TreeDecoration", christmasTreeDecoration)
